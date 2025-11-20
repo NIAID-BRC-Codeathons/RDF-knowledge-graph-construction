@@ -8,8 +8,8 @@ The initial ETL code is in curl2RDF.py in the root of the repository.
 
 1. Run the code with ```python curl2RDF.py```
 2. The code currently returns the fields: _run_accession, experiment_title, tax_id, country, description_.  Future updates will make this configurable
-2. The results will be placed in data/output as a collection of RDF files encoded in n-triples named by the run_accession alphanumeric character string.  
-3. From there the data can be loaded into the Qlever using the commands documented in the section _Commands for running Qlever instance_.
+3. The results will be placed in data/output as a collection of RDF files encoded in n-triples named by the run_accession alphanumeric character string.  
+4. From there the data can be loaded into the Qlever using the commands documented in the section _Commands for running Qlever instance_.
 
 
 The code was developed over the course of the three-day codeathon, so 
@@ -30,7 +30,25 @@ nodes based on data values.  This is slow and fragile.
 Once a profile is settled on, a function can be developed that will
 leverage direct generation of triples.  
 
-Examples that could be used include RDFlib (https://rdflib.readthedocs.io/en/stable/intro_to_creating_rdf.html) PyOxigraph(https://pyoxigraph.readthedocs.io/en/stable) or, recommended, the new Pyjelly (https://github.com/jelly-rdf/pyjelly) package which is focused specifically on large scale data dumps and performant streaming. 
+Examples that could be used include RDFlib (https://rdflib.readthedocs.io/en/stable/intro_to_creating_rdf.html) PyOxigraph(https://pyoxigraph.readthedocs.io/en/stable) or the new Pyjelly (https://github.com/jelly-rdf/pyjelly) package which is focused specifically on large scale data dumps and performant streaming. 
+
+Example in Pyoxigraph
+
+```python
+from pyoxigraph import Store, NamedNode, Literal, Triple
+
+store = Store()
+# Create and add triples directly
+alice = NamedNode("http://example.org/person/alice")
+name = NamedNode("http://example.org/name")
+triple = Triple(alice, name, Literal("Alice"))
+store.add(triple)
+
+# Query back
+for t in store.query("SELECT ?p ?o WHERE { <http://example.org/person/alice> ?p ?o }"):
+    print(t)
+```
+
 
 Example in Pyjelly
 

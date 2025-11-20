@@ -30,7 +30,7 @@ The NIAID Bioinformatics Resource Centers (BRCs) invite researchers, data scient
 - David (Yu) Yuan: EMBL's European Bionformatics Institute (davidyuan@ebi.ac.uk)
 - Senthilnathan Vijayaraja: EMBL's European Bionformatics Institute (vijayaraja@ebi.ac.uk)
 
-## Futur work
+## Future work
 
 - Incorporate additional PDN  data sources to improve coverage and insights.
 - Optimize process to limit data duplication.
